@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cho Suyeon | Backend Developer Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-sub: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-2: #6366f1;
+      --accent-soft: rgba(2, 132, 199, 0.08);
+      --tag-bg: #f8fafc;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 12px 32px rgba(2, 132, 199, 0.12);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-sub: #162032;
+      --card: #111827;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --tag-bg: #1e293b;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 12px 32px rgba(56, 189, 248, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Background Glow */
+    .bg-glow {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.12) 0%, rgba(99, 102, 241, 0.06) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] header {
+      background: rgba(11, 17, 32, 0.8);
+    }
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+    .nav-actions { display: flex; gap: 8px; }
+    .btn-theme, .btn-print {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-theme:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-print {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+    }
+    .btn-print:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Layout */
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 76px 24px;
+    }
+    .sec-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 36px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 96px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+      margin-bottom: 28px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .info-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .info-item strong { color: var(--text); }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .skill-group:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+    .skill-group h3 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .skill-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .skill-pill i { font-size: 18px; }
+
+    /* Projects */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .project-period {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tech-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 8px;
+    }
+    .project-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .col-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .col-box.solve {
+      background: var(--accent-soft);
+      border-color: rgba(2, 132, 199, 0.25);
+      border-left: 4px solid var(--accent);
+    }
+    .col-box h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .col-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .col-box li {
+      font-size: 14px;
+      color: var(--text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .col-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .col-box li strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    /* Career */
+    .career-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .career-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .career-head h3 { font-size: 20px; font-weight: 800; }
+    .career-head span {
+      font-size: 13px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .career-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px 28px;
+      list-style: none;
+    }
+    .career-list li {
+      font-size: 14px;
+      color: var(--text-muted);
+      padding: 12px 16px 12px 28px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+    .career-list li:hover {
+      border-color: var(--accent);
+    }
+    .career-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 12px;
+      color: var(--accent);
+    }
+    .career-list li strong { color: var(--text); }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      .project-body { grid-template-columns: 1fr; }
+      nav a { display: none; }
+    }
+
+    @media print {
+      header, .btn-theme, .btn-print, .bg-glow { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      section { padding: 24px 12px !important; }
+      .project-card, .career-box, .skill-group { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#info" class="logo">Josooyeonn<span>.</span></a>
+      <nav>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#career">Experience</a>
+        <div class="nav-actions">
+          <button class="btn-theme" onclick="toggleTheme()">🌙 Theme</button>
+          <button class="btn-print" onclick="window.print()">PDF 저장</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MY INFO -->
+  <section id="info" class="hero">
+    <div class="hero-badge">4년 차 Backend Developer · Java / Spring / eGovFrame</div>
+    <h1>안녕하세요,<br />현장의 문제를 시스템으로 해결하는<br />백엔드 개발자 <span>조수연</span>입니다.</h1>
+    <div class="info-row">
+      <div class="info-item"><strong>Email</strong> jjoryang.mr@gmail.com</div>
+      <div class="info-item"><strong>Education</strong> 대전대학교 IT소프트웨어공학과 학사</div>
+      <div class="info-item"><strong>Career</strong> (주)케이쓰리아이 (2022.10 ~ 2026.10)</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-label">Tech Stack</div>
+    <h2 class="sec-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>LANGUAGES & FRAMEWORKS</h3>
+        <div class="skill-items">
+          <span class="skill-pill"><i class="devicon-java-plain colored"></i> Java</span>
+          <span class="skill-pill"><i class="devicon-spring-plain colored"></i> Spring / Boot</span>
+          <span class="skill-pill">eGovFrame</span>
+          <span class="skill-pill">iBatis</span>
+          <span class="skill-pill"><i class="devicon-python-plain colored"></i> Python</span>
+          <span class="skill-pill"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
+          <span class="skill-pill"><i class="devicon-jquery-plain colored"></i> jQuery</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>DATABASE</h3>
+        <div class="skill-items">
+          <span class="skill-pill"><i class="devicon-mysql-plain colored"></i> MySQL</span>
+          <span class="skill-pill"><i class="devicon-microsoftsqlserver-plain colored"></i> MS SQL Server</span>
+          <span class="skill-pill"><i class="devicon-mariadb-plain colored"></i> MariaDB</span>
+          <span class="skill-pill"><i class="devicon-oracle-original colored"></i> Oracle</span>
+          <span class="skill-pill"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>INFRA & TOOLS</h3>
+        <div class="skill-items">
+          <span class="skill-pill"><i class="devicon-linux-plain"></i> Linux</span>
+          <span class="skill-pill"><i class="devicon-googlecloud-plain colored"></i> GCP</span>
+          <span class="skill-pill"><i class="devicon-subversion-original colored"></i> SVN</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-label">What I Built & Problem Solving</div>
+    <h2 class="sec-title">Projects</h2>
+    <div class="project-list">
+
+      <!-- Project 1 -->
+      <article class="project-card">
+        <div class="project-top">
+          <h3 class="project-title">1. 한국가스기술공사 수소전주기센터 시험평가 지원 시스템</h3>
+          <span class="project-period">2022.12 ~ 2026.01 (구축 · 고도화 · 연속 운영)</span>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">Spring / eGovFrame</span>
+          <span class="tech-tag">iBatis</span>
+          <span class="tech-tag">MSSQL</span>
+          <span class="tech-tag">OZ Report</span>
+          <span class="tech-tag">ePapyrus</span>
+          <span class="tech-tag">SGA 위변조 방지</span>
+        </div>
+        <div class="project-body">
+          <div class="col-box">
+            <h4>🛠 What I Built</h4>
+            <ul>
+              <li><strong>시험평가 신청 프로세스 구축</strong>시험 접수 → 검토 → 진행 → 성적서 발급까지 상태 관리 및 이력 저장(MSSQL)</li>
+              <li><strong>3자 솔루션 연동</strong>오즈리포트(OZ Report), 이파피루스(ePapyrus), SGA 위변조 방지 프로그램 연동</li>
+              <li><strong>관리자 시스템 구축 및 고도화</strong>업체 관리, 시험 신청 통계 대시보드, 엑셀 다운로드 및 운영 관리 기능 개발</li>
+            </ul>
+          </div>
+          <div class="col-box solve">
+            <h4>🔧 Problem Solving</h4>
+            <ul>
+              <li><strong>3자 솔루션 연동 안정화 및 롤백 처리</strong>3개 솔루션이 순차적으로 연동되어 성적서를 발급하는 과정에서 발생하던 파일 생성 타이밍 이슈를 제어하고, 파일이 정상 생성되지 않았을 때 전체 프로세스를 안전하게 롤백하도록 개선</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card">
+        <div class="project-top">
+          <h3 class="project-title">2. 사내 그룹웨어 서비스 (전자결재 · 프로젝트 관리대장 · 원가관리)</h3>
+          <span class="project-period">2025.03 ~ 2026.01</span>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">Spring / eGovFrame</span>
+          <span class="tech-tag">iBatis</span>
+          <span class="tech-tag">MySQL</span>
+        </div>
+        <div class="project-body">
+          <div class="col-box">
+            <h4>🛠 What I Built</h4>
+            <ul>
+              <li><strong>다종 전자결재 양식 구현</strong>기안품의서, 경조금신청서, 배차 신청서 등 사내 주요 결재 문서의 백엔드 API 및 화면 개발</li>
+              <li><strong>프로젝트 관리대장 구축</strong>사내 수행 사업 현황을 통합 조회·관리하는 관리대장 모듈 개발</li>
+              <li><strong>원가관리 시스템 구축</strong>개인별 프로젝트 투입 원가 관리가 가능한 원가관리 시스템 개발</li>
+            </ul>
+          </div>
+          <div class="col-box solve">
+            <h4>🔧 Problem Solving</h4>
+            <ul>
+              <li><strong>분산된 사업·원가 데이터의 정합성 확보</strong>엑셀 등으로 따로 관리되며 누락·불일치가 발생하던 사업 현황과 개인별 원가를 시스템으로 통합해 수작업 취합 오류 제거 및 실시간 원가 파악 가능</li>
+              <li><strong>민감 원가 데이터 역할별 접근 제어</strong>개인별 원가 및 프로젝트 금액 등 민감 정보 보호를 위해 직급·부서·담당 프로젝트 기준으로 서버 단 조회/수정 권한 분기 제어 구현</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card">
+        <div class="project-top">
+          <h3 class="project-title">3. 국책 R&D · 디지털트윈 저작도구 구축</h3>
+          <span class="project-period">2025.07 ~ 2026.10</span>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">NVIDIA Omniverse</span>
+          <span class="tech-tag">MQTT (Pub/Sub)</span>
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">R&D</span>
+        </div>
+        <div class="project-body">
+          <div class="col-box">
+            <h4>🛠 What I Built</h4>
+            <ul>
+              <li><strong>옴니버스 저작도구 확장 기능 개발</strong>복잡한 디지털트윈 환경 구축 진입장벽을 낮추기 위한 저작도구 확장 기능 개발</li>
+              <li><strong>MQTT 더미 데이터 연동 구현</strong>제조 설비/센서 데이터를 모사하는 MQTT Dummy Publisher와 저작도구 내 Topic Subscriber 실시간 연동 구현</li>
+            </ul>
+          </div>
+          <div class="col-box solve">
+            <h4>🔧 Problem Solving</h4>
+            <ul>
+              <li><strong>센서 부재 환경에서의 실시간 검증 문제 해결</strong>R&D 초기 단계에서 실제 공장·설비 센서를 직접 연결하기 어려운 한계를 해결하기 위해, MQTT 브로커 기반 더미 데이터 스트리밍 발행/구독 구조를 구축하여 하드웨어 의존성 없이 독립적 실시간 시뮬레이션 테스트 환경 확보</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CAREER -->
+  <section id="career">
+    <div class="sec-label">Experience</div>
+    <h2 class="sec-title">Career</h2>
+    <div class="career-box">
+      <div class="career-head">
+        <h3>(주)케이쓰리아이 — 응용SW 백엔드 개발 (사원 → 주임)</h3>
+        <span>2022.10 ~ 2026.10 (4년 차)</span>
+      </div>
+      <ul class="career-list">
+        <li><strong>정보통신기획평가원(IITP)</strong> 디지털혁신기술국제공동연구사업 Omniverse R&D (2025.07 ~ 2026.10)</li>
+        <li><strong>사내 그룹웨어</strong> 전자결재·프로젝트 관리대장·원가관리 구축 및 고도화 (2025.03 ~ 2026.01)</li>
+        <li><strong>한국가스기술공사</strong> 수소전주기센터 시험평가 지원 시스템 구축·고도화·유지보수 (2022.12 ~ 2026.01)</li>
+        <li><strong>대전평생학습관</strong> 홈페이지 유지보수 (2024.03 ~ 2025.12)</li>
+        <li><strong>국립중앙과학관</strong> 정보시스템 클라우드 전환 및 고도화 (2024.06 ~ 2024.07)</li>
+        <li><strong>대전 서구 / 문경시 / 밀양시 / 대구</strong> 공공 체험·전시 콘텐츠 및 시스템 구축 (2023.03 ~ 2024.09)</li>
+        <li><strong>수원시</strong> 3차원 공간정보활용시스템 재구축 (2023.07 ~ 2023.09)</li>
+        <li><strong>대전문화재단</strong> 사업성과 아카이브 운영 및 기능개선 (2022.10 ~ 2022.12)</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Cho Suyeon. Built with clean HTML & CSS.
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    }
+  </script>
+</body>
+</html>
